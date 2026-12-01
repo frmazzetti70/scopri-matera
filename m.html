@@ -3,11 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Matera · Palazzo Enselmi</title>
-<link rel="preload" as="image" href="https://iili.io/oCs11zN.jpg" crossorigin>
 <style>
 html,body{margin:0;height:100%;background:#121a24;color:#f2efe6;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;overflow:hidden;overscroll-behavior:none}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-#fb{position:fixed;inset:-8%;background:#121a24 url(https://iili.io/oCs11zN.jpg) center/cover;transition:opacity .6s}
+#fb{position:fixed;inset:-8%;background:url(https://wsrv.nl/?url=iili.io/oCs11zN.jpg) center/cover,url(https://iili.io/oCs11zN.jpg) center/cover,#121a24;transition:opacity .6s}
 .gl #fb{opacity:0}
 .shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 55%,rgba(0,0,0,.6))}
 .top{position:fixed;top:max(18px,env(safe-area-inset-top));left:20px;right:20px;font-weight:700;letter-spacing:.14em;font-size:.8rem;text-transform:uppercase;pointer-events:none}
@@ -29,7 +28,7 @@ a.go{color:#1d2733;background:#c9861c;text-decoration:none;font-weight:700;paddi
 <button id="start" hidden><span>Tocca e inclina il telefono</span></button>
 <script>
 (function(){
-var IMG="https://iili.io/oCs11zN.jpg",DEP="https://iili.io/oCs1rru.png";
+var IMG=["https://iili.io/oCs11zN.jpg","https://wsrv.nl/?url=iili.io/oCs11zN.jpg"],DEP=["https://iili.io/oCs1rru.png","https://wsrv.nl/?url=iili.io/oCs1rru.png"];
 var cv=document.getElementById("c"),st=document.getElementById("st"),btn=document.getElementById("start");
 var touch=matchMedia("(pointer:coarse)").matches;
 var T={x:0,y:0},P={x:0,y:0},Z=0,mode="auto",lastIn=0,g0=null,b0=null,gotGyro=false;
@@ -88,14 +87,16 @@ function tex(img,u){var t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+u);gl.
   [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(function(k){gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR)});
   [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(function(k){gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE)});
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img)}
-function load(s){return new Promise(function(ok,ko){var i=new Image();i.crossOrigin="anonymous";i.onload=function(){ok(i)};i.onerror=ko;i.src=s})}
+function one(s){return new Promise(function(ok,ko){var i=new Image(),t=setTimeout(function(){i.src="";ko()},7000);i.crossOrigin="anonymous";i.onload=function(){clearTimeout(t);ok(i)};i.onerror=function(){clearTimeout(t);ko()};i.src=s})}
+function load(l){return one(l[0]).catch(function(){say("Carico la foto da un server alternativo…");return one(l[1])})}
+say("Caricamento della foto…");
 Promise.all([load(IMG),load(DEP)]).then(function(r){
   tex(r[0],0);tex(r[1],1);gl.uniform1i(U("im"),0);gl.uniform1i(U("dp"),1);gl.uniform2f(U("is"),r[0].naturalWidth,r[0].naturalHeight);
   draw=function(){var d=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);
     if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}
     gl.uniform2f(U("cs"),w,h);gl.uniform2f(U("m"),P.x,P.y);gl.uniform1f(U("z"),Z);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
-  document.documentElement.className="gl";
-}).catch(function(){say("Foto non caricata: controlla la connessione")});
+  document.documentElement.className="gl";if(st.textContent.indexOf("Caric")===0)say("");
+}).catch(function(){say("Foto non caricata (codice F1): scrivimi questo messaggio")});
 
 /* ---------- animazione ---------- */
 var t0=performance.now();
