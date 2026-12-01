@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="it"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Matera · Palazzo Enselmi</title>
+<link rel="preload" as="image" href="https://iili.io/oCs11zN.jpg" crossorigin>
+<style>
+html,body{margin:0;height:100%;background:#121a24;color:#f2efe6;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;overflow:hidden;overscroll-behavior:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#fb{position:fixed;inset:-8%;background:#121a24 url(https://iili.io/oCs11zN.jpg) center/cover;transition:opacity .6s}
+.gl #fb{opacity:0}
+.shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 55%,rgba(0,0,0,.6))}
+.top{position:fixed;top:max(18px,env(safe-area-inset-top));left:20px;right:20px;font-weight:700;letter-spacing:.14em;font-size:.8rem;text-transform:uppercase;pointer-events:none}
+h1{position:fixed;left:16px;right:16px;bottom:calc(110px + env(safe-area-inset-bottom));margin:0;font-size:min(23vw,190px);line-height:.85;font-weight:900;letter-spacing:-.04em;pointer-events:none}
+.bar{position:fixed;left:20px;right:20px;bottom:calc(28px + env(safe-area-inset-bottom));display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+a.go{color:#1d2733;background:#c9861c;text-decoration:none;font-weight:700;padding:13px 18px;border-radius:999px}
+#st{font-size:.75rem;opacity:.75}
+#start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(18,26,36,.25);border:0;color:#fff;font:inherit;cursor:pointer}
+#start span{background:rgba(18,26,36,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:18px 26px;border-radius:999px;font-size:1.1rem;font-weight:700;border:1px solid rgba(255,255,255,.35)}
+#start[hidden]{display:none}
+</style>
+</head><body>
+<div id="fb"></div>
+<canvas id="c"></canvas>
+<div class="shade"></div>
+<div class="top">Palazzo Enselmi · Via Santa Cesarea</div>
+<h1>MATERA</h1>
+<div class="bar"><a class="go" href="./">Entra nella guida →</a><span id="st"></span></div>
+<button id="start" hidden><span>Tocca e inclina il telefono</span></button>
+<script>
+(function(){
+var IMG="https://iili.io/oCs11zN.jpg",DEP="https://iili.io/oCs1rru.png";
+var cv=document.getElementById("c"),st=document.getElementById("st"),btn=document.getElementById("start");
+var touch=matchMedia("(pointer:coarse)").matches;
+var T={x:0,y:0},P={x:0,y:0},Z=0,mode="auto",lastIn=0,g0=null,b0=null,gotGyro=false;
+function say(t){st.textContent=t}
+
+/* ---------- giroscopio ---------- */
+function onOri(e){
+  if(e.gamma==null||e.beta==null)return;
+  var a=(screen.orientation&&screen.orientation.angle)||window.orientation||0,gx=e.gamma,gy=e.beta;
+  if(a==90){gx=e.beta;gy=-e.gamma}else if(a==-90||a==270){gx=-e.beta;gy=e.gamma}
+  if(g0===null){g0=gx;b0=gy}
+  g0+=(gx-g0)*.004;b0+=(gy-b0)*.004;
+  T.x=Math.max(-1,Math.min(1,(gx-g0)/10));T.y=Math.max(-1,Math.min(1,(gy-b0)/10));
+  if(!gotGyro){gotGyro=true;mode="gyro";say("Movimento attivo: inclina il telefono")}
+  lastIn=performance.now();
+}
+function listen(){window.addEventListener("deviceorientation",onOri,true)}
+var DOE=window.DeviceOrientationEvent;
+if(touch&&DOE){
+  if(typeof DOE.requestPermission==="function"){btn.hidden=false}   /* iPhone: serve un tocco */
+  else{listen();setTimeout(function(){if(!gotGyro)say("Trascina la foto con il dito")},1500)}
+}
+btn.addEventListener("click",function(){
+  btn.hidden=true;
+  try{DOE.requestPermission().then(function(r){
+    if(r==="granted"){listen();setTimeout(function(){if(!gotGyro)say("Nessun dato dal sensore: trascina la foto con il dito")},1500)}
+    else say("Movimento non consentito: trascina la foto con il dito");
+  }).catch(function(){say("Apri il link in Safari per usare il movimento. Intanto trascina la foto.")})}catch(_){say("Trascina la foto con il dito")}
+});
+
+/* ---------- dito e mouse ---------- */
+var drag=null;
+cv.addEventListener("pointerdown",function(e){drag={x:e.clientX,y:e.clientY,tx:T.x,ty:T.y}});
+addEventListener("pointermove",function(e){
+  if(e.pointerType==="mouse"&&!drag){T.x=e.clientX/innerWidth*2-1;T.y=e.clientY/innerHeight*2-1;mode="in";lastIn=performance.now();return}
+  if(drag&&mode!=="gyro"){T.x=Math.max(-1,Math.min(1,drag.tx+(e.clientX-drag.x)/innerWidth*3));T.y=Math.max(-1,Math.min(1,drag.ty+(e.clientY-drag.y)/innerHeight*2.5));mode="in";lastIn=performance.now()}
+});
+addEventListener("pointerup",function(){drag=null});addEventListener("pointercancel",function(){drag=null});
+
+/* ---------- WebGL: foto + mappa di profondità ---------- */
+var gl=cv.getContext("webgl",{antialias:false})||cv.getContext("experimental-webgl"),U,draw=null;
+if(!gl){say("");return}
+function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o}
+var pr=gl.createProgram();
+gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0.,1.);}"));
+gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,"precision mediump float;varying vec2 v;uniform sampler2D im,dp;uniform vec2 m,cs,is;uniform float z;"+
+"void main(){float ca=cs.x/cs.y,ia=is.x/is.y;vec2 sc=vec2(1.);if(ca>ia){sc.y=ia/ca;}else{sc.x=ca/ia;}sc*=.78;vec2 c=vec2(.5,.47);"+
+"vec2 uv=(v-.5)*sc+vec2(.5,.5);uv=c+(uv-c)*(1.-z*.18);vec2 q=uv;"+
+"for(int i=0;i<8;i++){float d=texture2D(dp,q).r;q=uv+m*(d-.4)*.15-(uv-c)*d*z*.22;}"+
+"gl_FragColor=vec4(texture2D(im,clamp(q,.002,.998)).rgb,1.);}"));
+gl.linkProgram(pr);gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+var loc=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+U=function(n){return gl.getUniformLocation(pr,n)};
+function tex(img,u){var t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,t);
+  [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(function(k){gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR)});
+  [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(function(k){gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE)});
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img)}
+function load(s){return new Promise(function(ok,ko){var i=new Image();i.crossOrigin="anonymous";i.onload=function(){ok(i)};i.onerror=ko;i.src=s})}
+Promise.all([load(IMG),load(DEP)]).then(function(r){
+  tex(r[0],0);tex(r[1],1);gl.uniform1i(U("im"),0);gl.uniform1i(U("dp"),1);gl.uniform2f(U("is"),r[0].naturalWidth,r[0].naturalHeight);
+  draw=function(){var d=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);
+    if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}
+    gl.uniform2f(U("cs"),w,h);gl.uniform2f(U("m"),P.x,P.y);gl.uniform1f(U("z"),Z);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+  document.documentElement.className="gl";
+}).catch(function(){say("Foto non caricata: controlla la connessione")});
+
+/* ---------- animazione ---------- */
+var t0=performance.now();
+(function loop(t){
+  var now=performance.now(),k=(now-t0)/1000;
+  if(mode==="auto"||(mode==="in"&&!drag&&now-lastIn>2500&&!gotGyro)){T.x=Math.sin(t/1600);T.y=Math.sin(t/2300)*.5}
+  if(gotGyro&&now-lastIn>2000){T.x*=.95;T.y*=.95}
+  var tz=k<2.5?(1-k/2.5)*.9:.12+.12*Math.sin(t/2600);   /* entrata: avvicinamento nella strada */
+  P.x+=(T.x-P.x)*.14;P.y+=(T.y-P.y)*.14;Z+=(tz-Z)*.08;
+  if(draw)draw();
+  requestAnimationFrame(loop);
+})(t0);
+})();
+</script>
+</body></html>
