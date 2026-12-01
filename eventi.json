@@ -9,8 +9,7 @@
    "comune": "Matera",
    "luogo": "Casa di Ortega",
    "descrizione": "Inaugurazione alle 19:00 della mostra di libri d'artista della Biblioteca Errante sulle città del Mediterraneo. Visitabile fino al 18 dicembre.",
-   "link": "https://www.corrierepl.it/2026/11/25/matera-gli-eventi-da-non-perdere/",
-   "categoria": "mostra"
+   "link": "https://www.corrierepl.it/2026/11/25/matera-gli-eventi-da-non-perdere/"
   },
   {
    "data": "1–8 dic",
@@ -19,8 +18,10 @@
    "comune": "Matera",
    "luogo": "Palazzo Lanfranchi, TAM, MUSMA, APT Basilicata Open Space",
    "descrizione": "Ultimi giorni della mostra collettiva su arte contemporanea, tecnologie digitali e intelligenza artificiale. Ingresso libero.",
-   "link": "https://iltaccodibacco.it/matera/",
-   "categoria": "mostra"
+   "link": "https://iltaccodibacco.it/basilicata/eventi/330977.html",
+   "foto": "https://wsrv.nl/?url=iltaccodibacco.it/img_eventi/2026/10/330977_20260921_171928.jpg&w=900",
+   "foto_fonte": "iltaccodibacco.it",
+   "foto_link": "https://iltaccodibacco.it/basilicata/eventi/330977.html"
   },
   {
    "data": "dal 2 dic",
@@ -30,7 +31,9 @@
    "luogo": "Vicinati dei Sassi e centro storico",
    "descrizione": "Appuntamenti musicali con il Conservatorio di Matera, fino al 6 gennaio, nel programma natalizio \"Born for Christmas\".",
    "link": "https://www.sassilive.it/cultura-e-spettacoli/terza-pagina/matera-born-for-christmas-programma-eventi-natale-2026-nella-citta-dei-sassi/",
-   "categoria": "concerto"
+   "foto": "https://wsrv.nl/?url=www.sassilive.it/wp-content/uploads/matera-born-for-christmas.jpg&w=900",
+   "foto_fonte": "sassilive.it",
+   "foto_link": "https://www.sassilive.it/cultura-e-spettacoli/terza-pagina/matera-born-for-christmas-programma-eventi-natale-2026-nella-citta-dei-sassi/"
   },
   {
    "data": "dal 4 dic",
@@ -40,8 +43,7 @@
    "luogo": "Piazza Vittorio Veneto, via La Vista, via Don Minzoni",
    "descrizione": "Bancarelle natalizie nel centro fino al 6 gennaio.",
    "link": "https://www.sassilive.it/cultura-e-spettacoli/terza-pagina/matera-born-for-christmas-programma-eventi-natale-2026-nella-citta-dei-sassi/",
-   "categoria": "mercatino",
-   "foto": "https://iili.io/oCsEdpR.jpg",
+   "foto": "https://wsrv.nl/?url=www.sassilive.it/wp-content/uploads/matera-born-for-christmas.jpg&w=900",
    "foto_fonte": "sassilive.it",
    "foto_link": "https://www.sassilive.it/cultura-e-spettacoli/terza-pagina/matera-born-for-christmas-programma-eventi-natale-2026-nella-citta-dei-sassi/"
   },
@@ -53,7 +55,9 @@
    "luogo": "Sasso Caveoso",
    "descrizione": "Inaugurazione il 4 dicembre e primo weekend di visite il 5 e 6. Percorso di circa 1,5 km. Biglietti su presepematera.it.",
    "link": "https://www.presepematera.it",
-   "categoria": "presepe"
+   "foto": "https://wsrv.nl/?url=www.italia.it/content/dam/tdh/en/interests/basilicata/matera/presepe-vivente-matera/media/1600x1000_presepematera.jpg&w=900",
+   "foto_fonte": "italia.it",
+   "foto_link": "https://www.italia.it/en/basilicata/matera/things-to-do/event-presepe-vivente-matera"
   },
   {
    "data": "5 dic",
@@ -62,8 +66,19 @@
    "comune": "Matera",
    "luogo": "Auditorium Raffaele Gervasio",
    "descrizione": "Concerto dedicato a Mozart con Riccardo Zamuner e Anna Serova, per la stagione \"Crescendo\".",
-   "link": "https://iltaccodibacco.it/matera/",
-   "categoria": "concerto"
+   "link": "https://iltaccodibacco.it/basilicata/eventi/329821.html"
+  },
+  {
+   "data": "5 dic",
+   "giorno": "sab",
+   "titolo": "Flor Bobadilla e Nacho Amil in concerto",
+   "comune": "Matera",
+   "luogo": "Hauskonzerte Xilema Musica",
+   "descrizione": "Alle 21:00, pianoforte e voce dall'Argentina in un concerto in casa. Ingresso riservato ai soci Xilema (info: xilemamusica@gmail.com).",
+   "link": "https://iltaccodibacco.it/basilicata/eventi/338655.html",
+   "foto": "https://wsrv.nl/?url=iltaccodibacco.it/img_eventi/2026/12/338655_20261128_155352.jpg&w=900",
+   "foto_fonte": "iltaccodibacco.it",
+   "foto_link": "https://iltaccodibacco.it/basilicata/eventi/338655.html"
   },
   {
    "data": "6 dic",
@@ -72,8 +87,7 @@
    "comune": "Matera",
    "luogo": "Casa Cava",
    "descrizione": "Jazz, strumenti del Mediterraneo ed elettronica dal vivo, nel festival \"Gezziamoci\".",
-   "link": "https://iltaccodibacco.it/matera/",
-   "categoria": "concerto"
+   "link": "https://iltaccodibacco.it/basilicata/eventi/331586.html"
   },
   {
    "data": "6 dic",
@@ -83,8 +97,7 @@
    "luogo": "Sala del Capitolo",
    "descrizione": "Alle 19:30, concerto per voce e chitarra con allievi del Conservatorio di Matera.",
    "link": "https://www.sassilive.it/cultura-e-spettacoli/terza-pagina/preludio-di-natale-musica-e-coccole-letterarie-evento-a-montescaglioso/",
-   "categoria": "concerto",
-   "foto": "https://iili.io/oCsEKQI.jpg",
+   "foto": "https://wsrv.nl/?url=www.sassilive.it/wp-content/uploads/preludio-di-natale.jpg&w=900",
    "foto_fonte": "sassilive.it",
    "foto_link": "https://www.sassilive.it/cultura-e-spettacoli/terza-pagina/preludio-di-natale-musica-e-coccole-letterarie-evento-a-montescaglioso/"
   },
@@ -95,8 +108,10 @@
    "comune": "Matera",
    "luogo": "Sassi e Palazzo Bernardini",
    "descrizione": "Dalle 18:30 alle 22:00 undici abitazioni private dei Sassi e due sale di Palazzo Bernardini aprono al pubblico.",
-   "link": "https://iltaccodibacco.it/matera/",
-   "categoria": "notte"
+   "link": "https://iltaccodibacco.it/basilicata/eventi/338847.html",
+   "foto": "https://wsrv.nl/?url=iltaccodibacco.it/img_eventi/2026/12/338847_20261130_175345.jpg&w=900",
+   "foto_fonte": "iltaccodibacco.it",
+   "foto_link": "https://iltaccodibacco.it/basilicata/eventi/338847.html"
   }
  ],
  "prossimi": [
@@ -105,7 +120,9 @@
    "titolo": "Presepe Vivente nei Sassi",
    "comune": "Matera",
    "descrizione": "Weekend 12–13, 19–20, 26–27 dicembre e 2–3 gennaio.",
-   "categoria": "presepe"
+   "foto": "https://wsrv.nl/?url=www.italia.it/content/dam/tdh/en/interests/basilicata/matera/presepe-vivente-matera/media/1600x1000_presepematera.jpg&w=900",
+   "foto_fonte": "italia.it",
+   "foto_link": "https://www.italia.it/en/basilicata/matera/things-to-do/event-presepe-vivente-matera"
   },
   {
    "data": "18–27 dic",
@@ -113,17 +130,25 @@
    "comune": "Matera e Miglionico",
    "descrizione": "Teatro Guerrieri a Matera (18–20) e Castello del Malconsiglio a Miglionico (26–27), con Alva Noto, Adrian Sherwood e Dimartino.",
    "link": "https://www.velvetmusic.it/2026/12/01/open-sound-festival-matera-2026/",
-   "categoria": "concerto",
-   "foto": "https://iili.io/oCsEBEX.jpg",
-   "foto_fonte": "velvetmusic.it",
-   "foto_link": "https://www.velvetmusic.it/2026/12/01/open-sound-festival-matera-2026/"
+   "foto": "https://wsrv.nl/?url=iltaccodibacco.it/img_eventi/2026/12/338541_20261127_172529.jpg&w=900",
+   "foto_fonte": "iltaccodibacco.it",
+   "foto_link": "https://iltaccodibacco.it/basilicata/eventi/338541.html"
+  },
+  {
+   "data": "26–27 dic",
+   "titolo": "Presepe Vivente di Pisticci",
+   "comune": "Pisticci",
+   "descrizione": "8ª edizione, 26 e 27 dicembre dalle 18:30 alle 23:00.",
+   "link": "https://iltaccodibacco.it/basilicata/eventi/338927.html",
+   "foto": "https://wsrv.nl/?url=iltaccodibacco.it/img_eventi/2026/12/338927_20261201_162651.jpg&w=900",
+   "foto_fonte": "iltaccodibacco.it",
+   "foto_link": "https://iltaccodibacco.it/basilicata/eventi/338927.html"
   },
   {
    "data": "31 dic",
    "titolo": "Capodanno in piazza",
    "comune": "Matera",
-   "descrizione": "Festa in Piazza Vittorio Veneto.",
-   "categoria": "notte"
+   "descrizione": "Festa in Piazza Vittorio Veneto."
   }
  ]
 }
