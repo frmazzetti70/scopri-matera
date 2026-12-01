@@ -1,0 +1,3 @@
+# percorso URL sha256
+index.html https://dpaste.org/fKZOH/raw b94248c6b85a9a1b81a47564b8fb043da80a238958761e059977dafc240352d2
+eventi.json https://dpaste.org/wWxnP/raw 6e38675a777a28fb1d63e01f390fe8b57a930bff414035a4bd4ddd6437748c41
