@@ -1,0 +1,129 @@
+{
+ "aggiornato": "2026-12-01",
+ "settimana": "1–7 dicembre 2026",
+ "eventi": [
+  {
+   "data": "1 dic",
+   "giorno": "mar",
+   "titolo": "Atlanti Babelici",
+   "comune": "Matera",
+   "luogo": "Casa di Ortega",
+   "descrizione": "Inaugurazione alle 19:00 della mostra di libri d'artista della Biblioteca Errante sulle città del Mediterraneo. Visitabile fino al 18 dicembre.",
+   "link": "https://www.corrierepl.it/2026/11/25/matera-gli-eventi-da-non-perdere/",
+   "categoria": "mostra"
+  },
+  {
+   "data": "1–8 dic",
+   "giorno": "",
+   "titolo": "The Sea Is Closer Than You See",
+   "comune": "Matera",
+   "luogo": "Palazzo Lanfranchi, TAM, MUSMA, APT Basilicata Open Space",
+   "descrizione": "Ultimi giorni della mostra collettiva su arte contemporanea, tecnologie digitali e intelligenza artificiale. Ingresso libero.",
+   "link": "https://iltaccodibacco.it/matera/",
+   "categoria": "mostra"
+  },
+  {
+   "data": "dal 2 dic",
+   "giorno": "",
+   "titolo": "Musica nei vicinati",
+   "comune": "Matera",
+   "luogo": "Vicinati dei Sassi e centro storico",
+   "descrizione": "Appuntamenti musicali con il Conservatorio di Matera, fino al 6 gennaio, nel programma natalizio \"Born for Christmas\".",
+   "link": "https://www.sassilive.it/cultura-e-spettacoli/terza-pagina/matera-born-for-christmas-programma-eventi-natale-2026-nella-citta-dei-sassi/",
+   "categoria": "concerto"
+  },
+  {
+   "data": "dal 4 dic",
+   "giorno": "ven",
+   "titolo": "Mercatini di Natale",
+   "comune": "Matera",
+   "luogo": "Piazza Vittorio Veneto, via La Vista, via Don Minzoni",
+   "descrizione": "Bancarelle natalizie nel centro fino al 6 gennaio.",
+   "link": "https://www.sassilive.it/cultura-e-spettacoli/terza-pagina/matera-born-for-christmas-programma-eventi-natale-2026-nella-citta-dei-sassi/",
+   "categoria": "mercatino",
+   "foto": "https://iili.io/oCsEdpR.jpg",
+   "foto_fonte": "sassilive.it",
+   "foto_link": "https://www.sassilive.it/cultura-e-spettacoli/terza-pagina/matera-born-for-christmas-programma-eventi-natale-2026-nella-citta-dei-sassi/"
+  },
+  {
+   "data": "4–6 dic",
+   "giorno": "ven–dom",
+   "titolo": "Presepe Vivente nei Sassi",
+   "comune": "Matera",
+   "luogo": "Sasso Caveoso",
+   "descrizione": "Inaugurazione il 4 dicembre e primo weekend di visite il 5 e 6. Percorso di circa 1,5 km. Biglietti su presepematera.it.",
+   "link": "https://www.presepematera.it",
+   "categoria": "presepe"
+  },
+  {
+   "data": "5 dic",
+   "giorno": "sab",
+   "titolo": "La concertante – Mozart 270",
+   "comune": "Matera",
+   "luogo": "Auditorium Raffaele Gervasio",
+   "descrizione": "Concerto dedicato a Mozart con Riccardo Zamuner e Anna Serova, per la stagione \"Crescendo\".",
+   "link": "https://iltaccodibacco.it/matera/",
+   "categoria": "concerto"
+  },
+  {
+   "data": "6 dic",
+   "giorno": "dom",
+   "titolo": "Gabriele Coen e Ziad Trabelsi – Andalus-Sefarad",
+   "comune": "Matera",
+   "luogo": "Casa Cava",
+   "descrizione": "Jazz, strumenti del Mediterraneo ed elettronica dal vivo, nel festival \"Gezziamoci\".",
+   "link": "https://iltaccodibacco.it/matera/",
+   "categoria": "concerto"
+  },
+  {
+   "data": "6 dic",
+   "giorno": "dom",
+   "titolo": "Preludio di Natale: musica e coccole letterarie",
+   "comune": "Montescaglioso",
+   "luogo": "Sala del Capitolo",
+   "descrizione": "Alle 19:30, concerto per voce e chitarra con allievi del Conservatorio di Matera.",
+   "link": "https://www.sassilive.it/cultura-e-spettacoli/terza-pagina/preludio-di-natale-musica-e-coccole-letterarie-evento-a-montescaglioso/",
+   "categoria": "concerto",
+   "foto": "https://iili.io/oCsEKQI.jpg",
+   "foto_fonte": "sassilive.it",
+   "foto_link": "https://www.sassilive.it/cultura-e-spettacoli/terza-pagina/preludio-di-natale-musica-e-coccole-letterarie-evento-a-montescaglioso/"
+  },
+  {
+   "data": "7 dic",
+   "giorno": "lun",
+   "titolo": "Case Ospitanti",
+   "comune": "Matera",
+   "luogo": "Sassi e Palazzo Bernardini",
+   "descrizione": "Dalle 18:30 alle 22:00 undici abitazioni private dei Sassi e due sale di Palazzo Bernardini aprono al pubblico.",
+   "link": "https://iltaccodibacco.it/matera/",
+   "categoria": "notte"
+  }
+ ],
+ "prossimi": [
+  {
+   "data": "12–27 dic",
+   "titolo": "Presepe Vivente nei Sassi",
+   "comune": "Matera",
+   "descrizione": "Weekend 12–13, 19–20, 26–27 dicembre e 2–3 gennaio.",
+   "categoria": "presepe"
+  },
+  {
+   "data": "18–27 dic",
+   "titolo": "Open Sound Festival",
+   "comune": "Matera e Miglionico",
+   "descrizione": "Teatro Guerrieri a Matera (18–20) e Castello del Malconsiglio a Miglionico (26–27), con Alva Noto, Adrian Sherwood e Dimartino.",
+   "link": "https://www.velvetmusic.it/2026/12/01/open-sound-festival-matera-2026/",
+   "categoria": "concerto",
+   "foto": "https://iili.io/oCsEBEX.jpg",
+   "foto_fonte": "velvetmusic.it",
+   "foto_link": "https://www.velvetmusic.it/2026/12/01/open-sound-festival-matera-2026/"
+  },
+  {
+   "data": "31 dic",
+   "titolo": "Capodanno in piazza",
+   "comune": "Matera",
+   "descrizione": "Festa in Piazza Vittorio Veneto.",
+   "categoria": "notte"
+  }
+ ]
+}
