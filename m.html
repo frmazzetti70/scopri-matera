@@ -3,10 +3,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Matera · Palazzo Enselmi</title>
+<script src="hero.js"></script>
 <style>
 html,body{margin:0;height:100%;background:#121a24;color:#f2efe6;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;overflow:hidden;overscroll-behavior:none}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-#fb{position:fixed;inset:-8%;background:url(img/via-santa-cesarea.jpg) center/cover,url(https://wsrv.nl/?url=iili.io/oCs11zN.jpg) center/cover,url(https://iili.io/oCs11zN.jpg) center/cover,#121a24;transition:opacity .6s}
+#fb{position:fixed;inset:-8%;background:#121a24;background-image:var(--hero-bg);background-position:center;background-size:cover;background-repeat:no-repeat;transition:opacity .6s}
 .gl #fb{opacity:0}
 .shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 55%,rgba(0,0,0,.6))}
 .top{position:fixed;top:max(18px,env(safe-area-inset-top));left:20px;right:20px;font-weight:700;letter-spacing:.14em;font-size:.8rem;text-transform:uppercase;pointer-events:none}
@@ -22,13 +23,13 @@ a.go{color:#1d2733;background:#c9861c;text-decoration:none;font-weight:700;paddi
 <div id="fb"></div>
 <canvas id="c"></canvas>
 <div class="shade"></div>
-<div class="top">Palazzo Enselmi · Via Santa Cesarea</div>
+<div class="top">Palazzo Enselmi · I Sassi</div>
 <h1>MATERA</h1>
 <div class="bar"><a class="go" href="./">Entra nella guida →</a><span id="st"></span></div>
 <button id="start" hidden><span>Tocca e inclina il telefono</span></button>
 <script>
 (function(){
-var IMG=["img/via-santa-cesarea.jpg","https://iili.io/oCs11zN.jpg","https://wsrv.nl/?url=iili.io/oCs11zN.jpg"],DEP=["img/via-santa-cesarea-depth.png","https://iili.io/oCs1rru.png","https://wsrv.nl/?url=iili.io/oCs1rru.png"];
+var IMG=window.HERO.img,DEP=window.HERO.dep;
 var cv=document.getElementById("c"),st=document.getElementById("st"),btn=document.getElementById("start");
 var touch=matchMedia("(pointer:coarse)").matches;
 var T={x:0,y:0},P={x:0,y:0},Z=0,mode="auto",lastIn=0,g0=null,b0=null,gotGyro=false;
@@ -74,9 +75,9 @@ if(!gl){say("");return}
 function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o}
 var pr=gl.createProgram();
 gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0.,1.);}"));
-gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,"precision mediump float;varying vec2 v;uniform sampler2D im,dp;uniform vec2 m,cs,is;uniform float z;"+
+gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,"precision mediump float;varying vec2 v;uniform sampler2D im,dp;uniform vec2 m,cs,is;uniform float z,ox,oy;"+
 "void main(){float ca=cs.x/cs.y,ia=is.x/is.y;vec2 sc=vec2(1.);if(ca>ia){sc.y=ia/ca;}else{sc.x=ca/ia;}sc*=.78;vec2 c=vec2(.5,.47);"+
-"vec2 uv=(v-.5)*sc+vec2(.5,.5);uv=c+(uv-c)*(1.-z*.18);vec2 q=uv;"+
+"vec2 uv=(v-.5)*sc+vec2(ox,oy);uv=c+(uv-c)*(1.-z*.18);vec2 q=uv;"+
 "for(int i=0;i<8;i++){float d=texture2D(dp,q).r;q=uv+m*(d-.4)*.15-(uv-c)*d*z*.22;}"+
 "gl_FragColor=vec4(texture2D(im,clamp(q,.002,.998)).rgb,1.);}"));
 gl.linkProgram(pr);gl.useProgram(pr);
@@ -91,7 +92,7 @@ function one(s){return new Promise(function(ok,ko){var i=new Image(),t=setTimeou
 function load(l){return l.slice(1).reduce(function(p,u){return p.catch(function(){return one(u)})},one(l[0]))}
 say("Caricamento della foto…");
 Promise.all([load(IMG),load(DEP)]).then(function(r){
-  tex(r[0],0);tex(r[1],1);gl.uniform1i(U("im"),0);gl.uniform1i(U("dp"),1);gl.uniform2f(U("is"),r[0].naturalWidth,r[0].naturalHeight);
+  tex(r[0],0);tex(r[1],1);gl.uniform1i(U("im"),0);gl.uniform1i(U("dp"),1);gl.uniform2f(U("is"),r[0].naturalWidth,r[0].naturalHeight);gl.uniform1f(U("oy"),window.HERO.oy||.5);gl.uniform1f(U("ox"),window.HERO.ox||.5);
   draw=function(){var d=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);
     if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}
     gl.uniform2f(U("cs"),w,h);gl.uniform2f(U("m"),P.x,P.y);gl.uniform1f(U("z"),Z);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
