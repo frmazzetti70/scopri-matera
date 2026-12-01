@@ -33,7 +33,10 @@ const FOTO_DIR="img/foto/";
 const PAGE_PHOTO={territorio:"sassi","come-arrivare":"vittorioveneto",parcheggi:"vittorioveneto",mobilita:"apecalessino",musei:"musma",monumenti:"palombaro",chiese:"cattedrale",sassi:"barisano","chiese-rupestri":"cripta",murgia:"murgia","punti-panoramici":"belvedere",biblioteca:"vittorioveneto",eventi:"notte",servizi:"vittorioveneto",guide:"barisano",noleggio:"trekking",dormire:"notte",mangiare:"pane","bar-e-caffe":"belvedere",cantine:"belvedere",alimentari:"pane",shopping:"cuccu",sport:"trekking",esperienze:"apecalessino","matera-in-24-ore":"notte","matera-in-un-weekend":"sassi","matera-in-una-settimana":"murgia","crediti-foto":"sassi"};
 const CARD_PHOTO={"MUSMA":"musma","Casa Grotta di Vico Solitario":"casagrotta","Palombaro Lungo":"palombaro","Piazza Vittorio Veneto":"vittorioveneto","Castello Tramontano":"tramontano","Cattedrale e Piazza Duomo":"cattedrale","Cattedrale della Madonna della Bruna e di Sant'Eustachio":"cattedrale","San Pietro Caveoso":"sanpietro","Santa Maria de Idris":"idris","Cripta del Peccato Originale":"cripta","Madonna delle Virtù e San Nicola dei Greci":"rupestre","Belvedere Luigi Guerricchio":"belvedere","Belvedere di Murgia Timone":"murgia","Piazza Duomo":"cattedrale","Tour in Ape calessino":"apecalessino","Ape calessino":"apecalessino","Tramonto a Murgia Timone":"murgia","Visita al Palombaro Lungo":"palombaro","Presepe Vivente":"notte","Gita a Craco o Altamura":"craco","Corso di cucina":"orecchiette","Trekking nella Gravina":"trekking","Il cuccù":"cuccu","San Giovanni Battista":"sangiovanni","Festa della Madonna della Bruna":"bruna","Forni":"pane","Visita classica dei Sassi":"barisano","Tour serali":"notte","Aperitivo con vista":"belvedere","E-bike per la Murgia":"trekking"};
 const CAT_ALIAS={presepe:"notte",sagra:"pane",festa:"bruna",natale:"notte",visita:"sassi",escursione:"murgia",cibo:"orecchiette"};
-function fsrc(file){return (window.FOTO_EMBEDDED&&window.FOTO_EMBEDDED[file])||FOTO_DIR+file}
+function fsrc(file){return FOTO_DIR+file}
+function falt(file){return (window.FOTO_EMBEDDED&&window.FOTO_EMBEDDED[file])||""}
+/* se una foto non è ancora nel sito, la prende dal server di riserva */
+document.addEventListener("error",function(e){const i=e.target;if(!i||i.tagName!=="IMG"||i.dataset.tried)return;const m=(i.getAttribute("src")||"").match(/^img\/foto\/(.+)$/);const a=m&&falt(m[1]);if(a){i.dataset.tried="1";e.stopPropagation();i.src=a}},true);
 function hasFoto(k){return k&&FOTO[k]}
 function fotoCredit(k){const f=FOTO[k];return `Foto: <a href="${f.pagina}" target="_blank" rel="noopener">${esc(f.autore)}</a> · ${esc(f.licenza)} · Wikimedia Commons`}
 function fig(k,cls){if(!hasFoto(k))return "";const f=FOTO[k];return `<figure class="${cls||"ph"}"><img src="${fsrc(f.file)}" alt="${esc(f.titolo)}" loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>${fotoCredit(k)}</figcaption></figure>`}
@@ -451,7 +454,7 @@ document.getElementById("q").addEventListener("input",e=>{
 });
 
 /* ============ FINESTRA ============ */
-const HERO_IMG="https://iili.io/oCs11zN.jpg", HERO_DEPTH="https://iili.io/oCs1rru.png";
+const HERO_IMG=["img/via-santa-cesarea.jpg","https://iili.io/oCs11zN.jpg","https://wsrv.nl/?url=iili.io/oCs11zN.jpg"], HERO_DEPTH=["img/via-santa-cesarea-depth.png","https://iili.io/oCs1rru.png","https://wsrv.nl/?url=iili.io/oCs1rru.png"];
 let winRAF=0, gyroOn=false, gyro={x:0,y:0,t:-1e9,b0:null,g0:null};
 function onGyro(e){
   if(e.gamma==null||e.beta==null)return;
@@ -515,7 +518,8 @@ function initWindow(){
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
         gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);};
-      const load=src=>new Promise((ok,ko)=>{const i=new Image();i.crossOrigin="anonymous";i.onload=()=>ok(i);i.onerror=ko;i.src=src});
+      const one=src=>new Promise((ok,ko)=>{const i=new Image(),t=setTimeout(()=>{i.src="";ko()},7000);if(/^https?:/.test(src))i.crossOrigin="anonymous";i.onload=()=>{clearTimeout(t);ok(i)};i.onerror=()=>{clearTimeout(t);ko()};i.src=src});
+      const load=l=>l.slice(1).reduce((p,u)=>p.catch(()=>one(u)),one(l[0]));
       Promise.all([load(HERO_IMG),load(HERO_DEPTH)]).then(([im,dp])=>{
         if(!document.body.contains(h))return;
         tex(im,0);tex(dp,1);gl.uniform1i(U("im"),0);gl.uniform1i(U("dp"),1);gl.uniform2f(U("is"),im.naturalWidth,im.naturalHeight);
@@ -559,7 +563,7 @@ function render(){
   if(id==="home"||!PAGES[id]){app.innerHTML=home();fillWeek();initWindow();window.scrollTo(0,0);return}
   const p=PAGES[id];
   const pk=PAGE_PHOTO[id];const pf=hasFoto(pk)?FOTO[pk]:null;
-  const headCls=pf?"page-head photo":"page-head";const headStyle=pf?` style="background-image:url('${fsrc(pf.file)}')"`:"";
+  const headCls=pf?"page-head photo":"page-head";const headStyle=pf?` style="background-image:url('${fsrc(pf.file)}'),url('${falt(pf.file)}')"`:"";
   const headCredit=pf?`<span class="ph-credit">${fotoCredit(pk)}</span>`:"";
   if(id==="crediti-foto") p.body=creditsPage();
   app.innerHTML=`<section class="${headCls}"${headStyle}>${headCredit}<div class="wrap"><div class="crumbs"><a href="#home">Home</a> / ${p.eyebrow}</div><h1>${p.title}</h1><p>${p.intro}</p></div></section>
