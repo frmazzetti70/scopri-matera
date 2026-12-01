@@ -326,7 +326,7 @@ privacy:{title:"Privacy",eyebrow:"Informazioni",intro:"Questa guida non usa cook
 function home(){
   return `
   <section class="hero window" id="finestra" aria-label="Benvenuti a Matera">
-    <div class="scene" id="scene" role="img" aria-label="Via Santa Cesarea a Matera, davanti a Palazzo Enselmi"></div>
+    <div class="scene" id="scene" role="img" aria-label="I Sassi di Matera visti da Palazzo Enselmi"></div>
     <canvas class="win3d" id="win3d" aria-hidden="true"></canvas>
     <div class="shade"></div>
     <span class="tag-top">Palazzo Enselmi</span>
@@ -334,11 +334,11 @@ function home(){
     <div class="hero-in">
       <h1 class="big">MATERA</h1>
       <div class="side">
-        <p>La città scavata nella pietra, raccontata da chi ci vive. Muovi il mouse o inclina il telefono: lo schermo diventa una finestra su Via Santa Cesarea, la strada di Palazzo Enselmi. Qui sotto trovi cosa vedere, dove mangiare e gli eventi della settimana.</p>
+        <p>La città scavata nella pietra, raccontata da chi ci vive. Muovi il mouse o inclina il telefono: lo schermo diventa una finestra sui Sassi, di giorno, al tramonto o di notte, secondo l'ora in cui la apri. Qui sotto trovi cosa vedere, dove mangiare e gli eventi della settimana.</p>
         <div class="links"><button type="button" class="u" data-scroll>Scopri la guida ↓</button><a class="u" href="#eventi">Eventi della settimana →</a></div>
       </div>
     </div>
-    <span class="credit">Foto: Via Santa Cesarea, Palazzo Enselmi</span>
+    <span class="credit">Foto: Palazzo Enselmi</span>
   </section>
 
   <section class="block"><div class="wrap">
@@ -454,7 +454,7 @@ document.getElementById("q").addEventListener("input",e=>{
 });
 
 /* ============ FINESTRA ============ */
-const HERO_IMG=["img/via-santa-cesarea.jpg","https://iili.io/oCs11zN.jpg","https://wsrv.nl/?url=iili.io/oCs11zN.jpg"], HERO_DEPTH=["img/via-santa-cesarea-depth.png","https://iili.io/oCs1rru.png","https://wsrv.nl/?url=iili.io/oCs1rru.png"];
+const HERO_IMG=(window.HERO&&window.HERO.img)||["img/via-santa-cesarea.jpg","https://iili.io/oCs11zN.jpg","https://wsrv.nl/?url=iili.io/oCs11zN.jpg"], HERO_DEPTH=(window.HERO&&window.HERO.dep)||["img/via-santa-cesarea-depth.png","https://iili.io/oCs1rru.png","https://wsrv.nl/?url=iili.io/oCs1rru.png"];
 let winRAF=0, gyroOn=false, gyro={x:0,y:0,t:-1e9,b0:null,g0:null};
 function onGyro(e){
   if(e.gamma==null||e.beta==null)return;
@@ -495,12 +495,12 @@ function initWindow(){
   let draw=null;
   if(gl){
     const vs="attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0.,1.);}";
-    const fs=`precision mediump float;varying vec2 v;uniform sampler2D im,dp;uniform vec2 m,cs,is;uniform float k,z;
+    const fs=`precision mediump float;varying vec2 v;uniform sampler2D im,dp;uniform vec2 m,cs,is;uniform float k,z,ox,oy;
       void main(){
         float ca=cs.x/cs.y, ia=is.x/is.y; vec2 sc=vec2(1.);
         if(ca>ia){sc.y=ia/ca;}else{sc.x=ca/ia;}
         sc*=.8; vec2 c=vec2(.5,.47);
-        vec2 uv=(v-.5)*sc+vec2(.5,.52);
+        vec2 uv=(v-.5)*sc+vec2(ox,oy);
         uv=c+(uv-c)*(1.-z*.16);
         vec2 q=uv;
         for(int i=0;i<8;i++){float d=texture2D(dp,q).r;q=uv+m*(d-.4)*k-(uv-c)*d*z*.2;}
@@ -523,7 +523,7 @@ function initWindow(){
       Promise.all([load(HERO_IMG),load(HERO_DEPTH)]).then(([im,dp])=>{
         if(!document.body.contains(h))return;
         tex(im,0);tex(dp,1);gl.uniform1i(U("im"),0);gl.uniform1i(U("dp"),1);gl.uniform2f(U("is"),im.naturalWidth,im.naturalHeight);
-        gl.uniform1f(U("k"),touchDev?.13:.1);
+        gl.uniform1f(U("k"),touchDev?.13:.1);gl.uniform1f(U("oy"),(window.HERO&&window.HERO.oy)||.52);gl.uniform1f(U("ox"),(window.HERO&&window.HERO.ox)||.5);
         draw=(mx,my,mz)=>{const dpr=Math.min(window.devicePixelRatio||1,touchDev?1.5:2);const w=Math.round(cv.clientWidth*dpr),hh=Math.round(cv.clientHeight*dpr);
           if(cv.width!==w||cv.height!==hh){cv.width=w;cv.height=hh;gl.viewport(0,0,w,hh)}
           gl.uniform2f(U("cs"),w,hh);gl.uniform2f(U("m"),mx,my);gl.uniform1f(U("z"),mz);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
