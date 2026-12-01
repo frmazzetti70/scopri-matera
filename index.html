@@ -85,7 +85,7 @@ nav.main{display:flex;gap:4px;align-items:center}
 
 /* Hero */
 .hero{position:relative;background:var(--night);color:var(--night-ink);overflow:hidden}
-.hero{background:url("img/via-santa-cesarea.jpg") center 60%/cover no-repeat,url("https://iili.io/oCs11zN.jpg") center 60%/cover no-repeat,var(--night)}
+.hero{background:var(--night);background-image:var(--hero-bg);background-position:center 60%;background-size:cover;background-repeat:no-repeat}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,26,36,.86) 0%,rgba(18,26,36,.62) 48%,rgba(18,26,36,.18) 100%)}
 @media (max-width:700px){.hero::before{background:linear-gradient(180deg,rgba(18,26,36,.55) 0%,rgba(18,26,36,.85) 100%)}}
 .hero .credit{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:10px;font-size:.72rem;opacity:.75}
@@ -191,7 +191,7 @@ figure.ph figcaption a,.event figure figcaption a{color:inherit}
 /* Apertura "finestra": foto a tutto schermo che segue cursore o dito */
 .hero.window{height:calc(100svh - 64px);min-height:520px;max-height:1100px;background:#141a20;color:#fff;perspective:1100px;touch-action:pan-y}
 .hero.window::before{display:none}
-.hero.window .scene{position:absolute;inset:-8%;background:url("img/via-santa-cesarea.jpg") center 55%/cover no-repeat,url("https://iili.io/oCs11zN.jpg") center 55%/cover no-repeat,var(--night);transform:scale(1.1);will-change:transform;transform-origin:50% 50%}
+.hero.window .scene{position:absolute;inset:-8%;background:var(--night);background-image:var(--hero-bg);background-position:center 55%;background-size:cover;background-repeat:no-repeat;transform:scale(1.1);will-change:transform;transform-origin:50% 50%}
 .hero.window .win3d{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s}
 .hero.window.gl .win3d{opacity:1}
 .hero.window .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12) 0%,rgba(0,0,0,0) 40%,rgba(0,0,0,.58) 100%),linear-gradient(90deg,rgba(0,0,0,.32),rgba(0,0,0,0) 60%);pointer-events:none}
@@ -281,6 +281,7 @@ footer a:hover{text-decoration:underline}
   </div>
 </footer>
 
+<script src="hero.js"></script>
 <script src="app.js"></script>
 
 
