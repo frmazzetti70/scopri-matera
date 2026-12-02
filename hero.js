@@ -1,8 +1,8 @@
 /* Foto di apertura della pagina principale: l'arco nei Sassi. */
 (function(){
-  var IMG="https://iili.io/onASYiX.jpg", DEP="https://iili.io/onASlls.png";
+  var IMG="https://iili.io/onAsWPV.jpg", DEP="https://iili.io/onAseAg.png";
   var w=function(u){return "https://wsrv.nl/?url="+u.replace("https://","")};
-  window.HERO={nome:"arco",ox:.5,oy:.5,img:[w(IMG),IMG],dep:[w(DEP),DEP]};
+  window.HERO={nome:"arco",ox:.52,oy:.5,img:[w(IMG),IMG],dep:[w(DEP),DEP]};
   document.documentElement.style.setProperty("--hero-bg",'url("'+w(IMG)+'"),url("'+IMG+'")');
   /* testo sotto il titolo adatto a questa foto */
   var VECCHIO=", di giorno, al tramonto o di notte, secondo l'ora in cui la apri.";
