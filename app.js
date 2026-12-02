@@ -31,12 +31,12 @@ const FOTO = {"sassi": {"file": "sassi.jpg", "titolo": "View of Sassi di Matera,
 
 const FOTO_DIR="img/foto/";
 const PAGE_PHOTO={territorio:"sassi","come-arrivare":"vittorioveneto",parcheggi:"vittorioveneto",mobilita:"apecalessino",musei:"musma",monumenti:"palombaro",chiese:"cattedrale",sassi:"barisano","chiese-rupestri":"cripta",murgia:"murgia","punti-panoramici":"belvedere",biblioteca:"vittorioveneto",eventi:"notte",servizi:"vittorioveneto",guide:"barisano",noleggio:"trekking",dormire:"notte",mangiare:"pane","bar-e-caffe":"belvedere",cantine:"belvedere",alimentari:"pane",shopping:"cuccu",sport:"trekking",esperienze:"apecalessino","matera-in-24-ore":"notte","matera-in-un-weekend":"sassi","matera-in-una-settimana":"murgia","crediti-foto":"sassi"};
-const CARD_PHOTO={"MUSMA":"musma","Casa Grotta di Vico Solitario":"casagrotta","Palombaro Lungo":"palombaro","Piazza Vittorio Veneto":"vittorioveneto","Castello Tramontano":"tramontano","Cattedrale e Piazza Duomo":"cattedrale","Cattedrale della Madonna della Bruna e di Sant'Eustachio":"cattedrale","San Pietro Caveoso":"sanpietro","Santa Maria de Idris":"idris","Cripta del Peccato Originale":"cripta","Madonna delle Virtù e San Nicola dei Greci":"rupestre","Belvedere Luigi Guerricchio":"belvedere","Belvedere di Murgia Timone":"murgia","Piazza Duomo":"cattedrale","Tour in Ape calessino":"apecalessino","Ape calessino":"apecalessino","Tramonto a Murgia Timone":"murgia","Visita al Palombaro Lungo":"palombaro","Presepe Vivente":"notte","Gita a Craco o Altamura":"craco","Corso di cucina":"orecchiette","Trekking nella Gravina":"trekking","Il cuccù":"cuccu","San Giovanni Battista":"sangiovanni","Festa della Madonna della Bruna":"bruna","Forni":"pane","Visita classica dei Sassi":"barisano","Tour serali":"notte","Aperitivo con vista":"belvedere","E-bike per la Murgia":"trekking"};
+const CARD_PHOTO={"MUSMA":"musma","Casa Grotta di Vico Solitario":"casagrotta","Palombaro Lungo":"palombaro","Piazza Vittorio Veneto":"vittorioveneto","Castello Tramontano":"tramontano","Cattedrale e Piazza Duomo":"cattedrale","Cattedrale della Madonna della Bruna e di Sant'Eustachio":"cattedrale","San Pietro Caveoso":"sanpietro","Santa Maria de Idris":"idris","Cripta del Peccato Originale":"cripta","Madonna delle Virtù e San Nicola dei Greci":"rupestre","Belvedere Luigi Guerricchio":"belvedere","Belvedere di Murgia Timone":"murgia","Piazza Duomo":"cattedrale","Tour in Ape calessino":"apecalessino","Ape calessino":"apecalessino","Tramonto a Murgia Timone":"murgia","Visita al Palombaro Lungo":"palombaro","Presepe Vivente":"notte","Gita a Craco o Altamura":"craco","Corso di cucina":"orecchiette","Trekking nella Gravina":"trekking","Il cuccù":"cuccu","San Giovanni Battista":"sangiovanni","Festa della Madonna della Bruna":"bruna","Forni":"pane","Visita classica dei Sassi":"barisano","Tour serali":"notte","Aperitivo con vista":"belvedere","E-bike per la Murgia":"trekking","Palazzo Lanfranchi":"belvedere","Palazzo Lanfranchi e Piazzetta Pascoli":"belvedere","Belvedere di Piazza Vittorio Veneto":"barisano","San Pietro Barisano":"barisano","Chiese della Murgia":"murgia","Fontana Ferdinandea":"vittorioveneto","A piedi":"rupestre","Botteghe di prodotti tipici":"cruschi","Guide ambientali escursionistiche":"murgia","Cicloturismo":"montescaglioso","Cartapesta":"bruna"};
 const CAT_ALIAS={presepe:"notte",sagra:"pane",festa:"bruna",natale:"notte",visita:"sassi",escursione:"murgia",cibo:"orecchiette"};
-function fsrc(file){return FOTO_DIR+file}
-function falt(file){return (window.FOTO_EMBEDDED&&window.FOTO_EMBEDDED[file])||""}
-/* se una foto non è ancora nel sito, la prende dal server di riserva */
-document.addEventListener("error",function(e){const i=e.target;if(!i||i.tagName!=="IMG"||i.dataset.tried)return;const m=(i.getAttribute("src")||"").match(/^img\/foto\/(.+)$/);const a=m&&falt(m[1]);if(a){i.dataset.tried="1";e.stopPropagation();i.src=a}},true);
+function fsrcs(file){return (window.FOTO_SRC&&window.FOTO_SRC[file])||[FOTO_DIR+file]}
+function fsrc(file){return fsrcs(file)[0]}
+/* se una foto non si carica, prova la copia successiva */
+document.addEventListener("error",function(e){const i=e.target;if(!i||i.tagName!=="IMG"||!window.FOTO_SRC)return;const u=i.getAttribute("src");for(const k in FOTO_SRC){const l=FOTO_SRC[k],n=l.indexOf(u);if(n>=0&&l[n+1]){e.stopPropagation();i.src=l[n+1];return}}},true);
 function hasFoto(k){return k&&FOTO[k]}
 function fotoCredit(k){const f=FOTO[k];return `Foto: <a href="${f.pagina}" target="_blank" rel="noopener">${esc(f.autore)}</a> · ${esc(f.licenza)} · Wikimedia Commons`}
 function fig(k,cls){if(!hasFoto(k))return "";const f=FOTO[k];return `<figure class="${cls||"ph"}"><img src="${fsrc(f.file)}" alt="${esc(f.titolo)}" loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>${fotoCredit(k)}</figcaption></figure>`}
@@ -330,11 +330,10 @@ function home(){
     <canvas class="win3d" id="win3d" aria-hidden="true"></canvas>
     <div class="shade"></div>
     <span class="tag-top">Palazzo Enselmi</span>
-    <button type="button" class="gyro-btn" id="gyro-btn" hidden>Tocca per muovere la foto inclinando il telefono</button>
     <div class="hero-in">
       <h1 class="big">MATERA</h1>
       <div class="side">
-        <p>La città scavata nella pietra, raccontata da chi ci vive. Muovi il mouse o inclina il telefono: lo schermo diventa una finestra sui Sassi, di giorno, al tramonto o di notte, secondo l'ora in cui la apri. Qui sotto trovi cosa vedere, dove mangiare e gli eventi della settimana.</p>
+        <p>La città scavata nella pietra, raccontata da chi ci vive. La foto si muove da sola, oppure guidala con il mouse o con il dito: lo schermo diventa una finestra sui Sassi, di giorno, al tramonto o di notte, secondo l'ora in cui la apri. Qui sotto trovi cosa vedere, dove mangiare e gli eventi della settimana.</p>
         <div class="links"><button type="button" class="u" data-scroll>Scopri la guida ↓</button><a class="u" href="#eventi">Eventi della settimana →</a></div>
       </div>
     </div>
@@ -455,42 +454,20 @@ document.getElementById("q").addEventListener("input",e=>{
 
 /* ============ FINESTRA ============ */
 const HERO_IMG=(window.HERO&&window.HERO.img)||["img/via-santa-cesarea.jpg","https://iili.io/oCs11zN.jpg","https://wsrv.nl/?url=iili.io/oCs11zN.jpg"], HERO_DEPTH=(window.HERO&&window.HERO.dep)||["img/via-santa-cesarea-depth.png","https://iili.io/oCs1rru.png","https://wsrv.nl/?url=iili.io/oCs1rru.png"];
-let winRAF=0, gyroOn=false, gyro={x:0,y:0,t:-1e9,b0:null,g0:null};
-function onGyro(e){
-  if(e.gamma==null||e.beta==null)return;
-  const ang=(screen.orientation&&screen.orientation.angle)||window.orientation||0;
-  let gx=e.gamma, gy=e.beta;
-  if(ang===90){gx=e.beta;gy=-e.gamma}else if(ang===-90||ang===270){gx=-e.beta;gy=e.gamma}else if(ang===180){gx=-e.gamma;gy=-e.beta}
-  if(gyro.g0===null){gyro.g0=gx;gyro.b0=gy}
-  gyro.g0+=(gx-gyro.g0)*.003; gyro.b0+=(gy-gyro.b0)*.003; /* ricentra lentamente sulla posizione in cui tieni il telefono */
-  gyro.x=Math.max(-1,Math.min(1,(gx-gyro.g0)/12));
-  gyro.y=Math.max(-1,Math.min(1,(gy-gyro.b0)/12));
-  gyro.t=performance.now();
-}
-function startGyro(){if(gyroOn)return;gyroOn=true;try{window.addEventListener("deviceorientation",onGyro)}catch(_){}}
+let winRAF=0;
 function initWindow(){
   const h=document.getElementById("finestra"),sc=document.getElementById("scene"),cv=document.getElementById("win3d");if(!h||!sc)return;
   cancelAnimationFrame(winRAF);
-  const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   const touchDev=window.matchMedia&&matchMedia("(pointer: coarse)").matches;
-  let tx=0,ty=0,x=0,y=0,z=0,last=-1e9;
-  /* computer: la foto segue il mouse */
+  let tx=0,ty=0,x=0,y=0,z=.95,last=-1e9,drag=null;const t0=performance.now();
+  /* la foto si muove da sola; con il mouse o trascinando il dito la guidi tu */
   h.addEventListener("pointermove",e=>{
-    if(e.pointerType!=="mouse")return;
-    const r=h.getBoundingClientRect();
-    tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2;last=performance.now();
+    if(e.pointerType==="mouse"){const r=h.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2;last=performance.now();return}
+    if(drag){tx=Math.max(-1,Math.min(1,drag.tx+(e.clientX-drag.x)/h.clientWidth*3));ty=Math.max(-1,Math.min(1,drag.ty+(e.clientY-drag.y)/h.clientHeight*2.5));last=performance.now()}
   });
+  h.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")drag={x:e.clientX,y:e.clientY,tx:tx,ty:ty}});
+  window.addEventListener("pointerup",()=>{drag=null});window.addEventListener("pointercancel",()=>{drag=null});
   h.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")last=performance.now()-2500});
-  /* telefono: giroscopio. Android parte da solo, iPhone chiede il permesso con un tocco */
-  const gbtn=document.getElementById("gyro-btn");
-  if(touchDev&&"DeviceOrientationEvent" in window){
-    const DOE=window.DeviceOrientationEvent;
-    startGyro();
-    if(typeof DOE.requestPermission==="function"&&gbtn){
-      setTimeout(()=>{ if(performance.now()-gyro.t>1500 && document.body.contains(gbtn)) gbtn.hidden=false; },1200);
-      gbtn.onclick=()=>{try{DOE.requestPermission().then(r=>{if(r==="granted"){gbtn.hidden=true}else{gbtn.textContent="Movimento non consentito"}}).catch(()=>{gbtn.textContent="Movimento non disponibile"})}catch(_){}};
-    }
-  }
   const gl=cv&&(cv.getContext("webgl",{antialias:false,premultipliedAlpha:false})||cv.getContext("experimental-webgl"));
   let draw=null;
   if(gl){
@@ -533,24 +510,17 @@ function initWindow(){
   }
   const loop=t=>{
     if(!document.body.contains(h))return;
-    const now=performance.now();
-    let tz;
+    const now=performance.now(),k=(now-t0)/1000;
     const sy=Math.max(0,Math.min(1,window.scrollY/(h.offsetHeight||1)));
-    if(touchDev){
-      /* telefono: solo giroscopio */
-      if(gyroOn&&now-gyro.t<1500){tx=gyro.x;ty=gyro.y}else{tx=0;ty=0}
-      tz=Math.min(1,sy*1.3);
-    }else{
-      if(now-last>1500){tx=Math.sin(t/1700);ty=Math.sin(t/2400)*.5;}
-      const idleZ=(now-last>1500)?(.14+.14*Math.sin(t/2300)):0;
-      tz=Math.min(1,sy*1.3+idleZ);
-    }
-    const ease=touchDev?.12:.15; x+=(tx-x)*ease;y+=(ty-y)*ease;z+=(tz-z)*.15;
+    if(!drag&&now-last>2000){tx=Math.sin(t/1700);ty=Math.sin(t/2400)*.55}
+    const idleZ=.14+.14*Math.sin(t/2300);
+    const intro=k<3?(1-k/3)*.95:0;   /* entrata: dalla città vicina si apre la vista */
+    const tz=Math.min(1,Math.max(intro,idleZ)+sy*1.3);
+    x+=(tx-x)*.1;y+=(ty-y)*.1;z+=(tz-z)*.08;
     if(draw){draw(x,y,z)}
     else{sc.style.transform=`translate3d(${(-x*3).toFixed(3)}%,${(-y*2).toFixed(3)}%,0) scale(${(1.12+z*.12).toFixed(3)})`}
     winRAF=requestAnimationFrame(loop);
   };
-  if(reduce){const once=()=>{if(draw)draw(0,0,0);else requestAnimationFrame(once)};requestAnimationFrame(once);return}
   winRAF=requestAnimationFrame(loop);
 }
 document.addEventListener("click",e=>{if(e.target.closest("[data-scroll]")){const h=document.getElementById("finestra");if(h)window.scrollTo({top:h.offsetTop+h.offsetHeight-64,behavior:"smooth"})}});
@@ -563,7 +533,7 @@ function render(){
   if(id==="home"||!PAGES[id]){app.innerHTML=home();fillWeek();initWindow();window.scrollTo(0,0);return}
   const p=PAGES[id];
   const pk=PAGE_PHOTO[id];const pf=hasFoto(pk)?FOTO[pk]:null;
-  const headCls=pf?"page-head photo":"page-head";const headStyle=pf?` style="background-image:url('${fsrc(pf.file)}'),url('${falt(pf.file)}')"`:"";
+  const headCls=pf?"page-head photo":"page-head";const headStyle=pf?` style="background-image:${fsrcs(pf.file).map(u=>`url('${u}')`).join(',')}"`:"";
   const headCredit=pf?`<span class="ph-credit">${fotoCredit(pk)}</span>`:"";
   if(id==="crediti-foto") p.body=creditsPage();
   app.innerHTML=`<section class="${headCls}"${headStyle}>${headCredit}<div class="wrap"><div class="crumbs"><a href="#home">Home</a> / ${p.eyebrow}</div><h1>${p.title}</h1><p>${p.intro}</p></div></section>
