@@ -17,6 +17,6 @@
   }
   var n=pick(),w=function(u){return "https://wsrv.nl/?url="+u.replace("https://","")};
   var OX={giorno:.38,tramonto:.5,notte:.47},OY={giorno:.6,tramonto:.5,notte:.6};   /* centro dell'inquadratura sul telefono */
-  window.HERO={nome:n,ox:OX[n],oy:OY[n],img:[P[n][0],w(P[n][0])],dep:[P[n][1],w(P[n][1])]};
-  document.documentElement.style.setProperty("--hero-bg",'url("'+P[n][0]+'"),url("'+w(P[n][0])+'")');
+  window.HERO={nome:n,ox:OX[n],oy:OY[n],img:[w(P[n][0]),P[n][0]],dep:[w(P[n][1]),P[n][1]]};
+  document.documentElement.style.setProperty("--hero-bg",'url("'+w(P[n][0])+'"),url("'+P[n][0]+'")');
 })();
