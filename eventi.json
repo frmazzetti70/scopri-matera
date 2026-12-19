@@ -1,6 +1,6 @@
 {
- "aggiornato": "2026-12-14",
- "settimana": "14–20 dicembre 2026",
+ "aggiornato": "2026-12-19",
+ "settimana": "19–27 dicembre 2026",
  "eventi": [
   {
    "data": "dal 3 dic",
@@ -8,7 +8,7 @@
    "titolo": "Matera Christmas Village",
    "comune": "Matera",
    "luogo": "Piazza Vittorio Veneto, via La Vista e via Don Minzoni",
-   "descrizione": "Mercatini di Natale tutti i giorni dalle 10 a mezzanotte, fino al 10 gennaio. Martedì 15 alle 20 show cooking di ricette materane, sabato 19 alle 19 dolci della tradizione, domenica 20 alle 20 la Banda di Babbi Natale.",
+   "descrizione": "Mercatini di Natale gratuiti tutti i giorni dalle 10 a mezzanotte, fino al 10 gennaio: casetta di Babbo Natale, giostra, teatro dei burattini, zampognari, artisti di strada e dolci materani.",
    "link": "https://events.materawelcome.it/events/view/food/8757/matera_christmas_village_2026-2027",
    "foto": "https://wsrv.nl/?url=admin.materaevents.it/getimage/i=24207-c=50300-w=538-q=85/preview.jpg&w=900",
    "foto_fonte": "materaevents.it",
@@ -51,156 +51,163 @@
    "foto_link": "https://www.sassilive.it/events/inaugurazione-i-venti-della-murgia-mostra-personale-dellartista-pugliese-enzo-morelli-spazio-pinacoteca-arte-e-creativita-contemporanea-castello-di-bernalda/"
   },
   {
-   "data": "12–19 dic",
-   "giorno": "",
-   "titolo": "CREACTION – mostra d'arte internazionale",
-   "comune": "Matera",
-   "luogo": "Casa Cava, via San Pietro Barisano 47",
-   "descrizione": "Collettiva di pittura, fotografia e video arte con artisti italiani e stranieri. Tutti i giorni 10–13 e 15–18, ingresso libero.",
-   "link": "https://events.materawelcome.it/events/view/arte-contemporanea/8765/inaugurazione_creaction_the_2nd_edition_2026",
-   "foto": "https://wsrv.nl/?url=admin.materaevents.it/getimage/i=24234-c=82359-w=538-q=85/preview.jpg&w=900",
-   "foto_fonte": "materaevents.it",
-   "foto_link": "https://events.materawelcome.it/events/view/arte-contemporanea/8765/inaugurazione_creaction_the_2nd_edition_2026"
-  },
-  {
-   "data": "15 dic",
-   "giorno": "mar",
-   "titolo": "Il potere e il sogno – Storie di Lucania nell'età normanno-sveva",
-   "comune": "Matera",
-   "luogo": "Ex Ospedale di San Rocco",
-   "descrizione": "Alle 17 inaugurazione della mostra dei Musei nazionali di Matera per il progetto Fantastico Medioevo; resterà aperta fino all'11 maggio 2027.",
-   "link": "https://www.sassilive.it/events/fantastico-medioevo-inaugurazione-mostra-il-potere-e-il-sogno-storie-di-lucania-nelleta-normanno-sveva-ex-ospedale-di-san-rocco-matera/",
-   "foto": "https://wsrv.nl/?url=www.sassilive.it/wp-content/uploads/il-potere-e-il-sogno.jpeg&w=900",
-   "foto_fonte": "sassilive.it",
-   "foto_link": "https://www.sassilive.it/events/fantastico-medioevo-inaugurazione-mostra-il-potere-e-il-sogno-storie-di-lucania-nelleta-normanno-sveva-ex-ospedale-di-san-rocco-matera/"
-  },
-  {
-   "data": "16 dic",
-   "giorno": "mer",
-   "titolo": "American Christmas Gospel",
-   "comune": "Matera",
-   "luogo": "Auditorium Raffaele Gervasio",
-   "descrizione": "Alle 21 il coro The Women of God con l'Orchestra ICO della Magna Grecia diretta da Piero Romano. Biglietti su Vivaticket.",
-   "link": "https://events.materawelcome.it/events/view/musica/8749/american_christmas_gospel",
-   "foto": "https://wsrv.nl/?url=admin.materaevents.it/getimage/i=24185-c=52762-w=538-q=85/preview.jpg&w=900",
-   "foto_fonte": "materaevents.it",
-   "foto_link": "https://events.materawelcome.it/events/view/musica/8749/american_christmas_gospel"
-  },
-  {
-   "data": "17 dic",
-   "giorno": "gio",
-   "titolo": "The Gospel Pearls",
-   "comune": "Matera",
-   "luogo": "Auditorium Raffaele Gervasio",
-   "descrizione": "Alle 20:30 concerto gospel della 18ª edizione del Mifajazz Christmas Festival.",
-   "link": "https://www.sassilive.it/events/concerto-the-gospel-pearls-18-edizione-del-mifajazz-christmas-festival-auditorium-gervasio-matera/",
-   "foto": "https://wsrv.nl/?url=www.sassilive.it/wp-content/uploads/the-gospel-pearls.jpeg&w=900",
-   "foto_fonte": "sassilive.it",
-   "foto_link": "https://www.sassilive.it/events/concerto-the-gospel-pearls-18-edizione-del-mifajazz-christmas-festival-auditorium-gervasio-matera/"
-  },
-  {
-   "data": "18–20 dic",
-   "giorno": "ven–dom",
-   "titolo": "Open Sound Festival",
-   "comune": "Matera",
-   "luogo": "Teatro Guerrieri",
-   "descrizione": "Ogni sera dalle 20: venerdì Yerai Cortés, Faraualla e Raffaele Costantino; sabato Alva Noto, Sara Persico e Youmna Saba; domenica Dimartino e Nuhara.",
-   "link": "https://www.sassilive.it/events/8-edizione-open-sound-festival-con-yerai-cortes-faraualla-raffaele-costantino-presenta-clan-acustico-iac-centro-arti-integrate-marco-malasomma-peppe-leone/",
-   "foto": "https://wsrv.nl/?url=www.sassilive.it/wp-content/uploads/open-sound.jpeg&w=900",
-   "foto_fonte": "sassilive.it",
-   "foto_link": "https://www.sassilive.it/events/8-edizione-open-sound-festival-con-yerai-cortes-faraualla-raffaele-costantino-presenta-clan-acustico-iac-centro-arti-integrate-marco-malasomma-peppe-leone/"
-  },
-  {
    "data": "19 dic",
    "giorno": "sab",
-   "titolo": "Banco del Mutuo Soccorso – Storie invisibili tour",
+   "titolo": "L'inconscio abita ancora il mito? Le Eumenidi di Eschilo",
    "comune": "Matera",
-   "luogo": "Auditorium Raffaele Gervasio",
-   "descrizione": "Alle 21 lo storico gruppo del rock progressivo per Gezziamoci, il jazz festival della Basilicata.",
-   "link": "https://www.sassilive.it/events/concerto-del-banco-del-mutuo-soccorso-gezziamoci-il-jazz-festival-della-basilicata-auditorium-gervasio-matera/",
-   "foto": "https://wsrv.nl/?url=www.sassilive.it/wp-content/uploads/Banco-del-Mutuo-Soccorso.jpeg&w=900",
-   "foto_fonte": "sassilive.it",
-   "foto_link": "https://www.sassilive.it/events/concerto-del-banco-del-mutuo-soccorso-gezziamoci-il-jazz-festival-della-basilicata-auditorium-gervasio-matera/"
-  },
-  {
-   "data": "19 dic",
-   "giorno": "sab",
-   "titolo": "Suoniamo insieme? #2",
-   "comune": "Matera",
-   "luogo": "Hauskonzerte, via Casalnuovo",
-   "descrizione": "Alle 21 serata di improvvisazione aperta a musicisti di ogni livello, guidata da Puppa Antez. Ingresso con tessera APS Xilema e prenotazione (366 1807524).",
-   "link": "https://iltaccodibacco.it/basilicata/eventi/340633.html",
-   "foto": "https://wsrv.nl/?url=iltaccodibacco.it/img_eventi/2026/12/340633_20261212_194952.jpg&w=900",
+   "luogo": "MOYSEION, via Gradelle San Nicola del Sole 3 (Sassi)",
+   "descrizione": "Simposio tra mito, rito e psicologia analitica, dalle 10:30 alle 16. Ingresso gratuito con prenotazione obbligatoria.",
+   "link": "https://iltaccodibacco.it/basilicata/eventi/341284.html",
+   "foto": "https://wsrv.nl/?url=iltaccodibacco.it/img_eventi/2026/12/341284_20261218_110922.jpg&w=900",
    "foto_fonte": "iltaccodibacco.it",
-   "foto_link": "https://iltaccodibacco.it/basilicata/eventi/340633.html"
+   "foto_link": "https://iltaccodibacco.it/basilicata/eventi/341284.html"
   },
   {
-   "data": "19–20 dic",
-   "giorno": "sab–dom",
+   "data": "19 dic",
+   "giorno": "sab",
+   "titolo": "Alva Noto e Sara Persico & Youmna Saba – Open Sound Festival",
+   "comune": "Matera",
+   "luogo": "CineTeatro Comunale \"G. Guerrieri\", Piazza Vittorio Veneto 23",
+   "descrizione": "Live audiovisivo HYBR:ID UNI PARA di Alva Noto e debutto di Persico & Saba con suoni registrati nei sotterranei di Matera. Ingresso a pagamento.",
+   "link": "https://iltaccodibacco.it/basilicata/eventi/338542.html",
+   "foto": "https://wsrv.nl/?url=iltaccodibacco.it/img_eventi/2026/12/338541_20261127_172529.jpg&w=900",
+   "foto_fonte": "iltaccodibacco.it",
+   "foto_link": "https://iltaccodibacco.it/basilicata/eventi/338542.html"
+  },
+  {
+   "data": "19 dic",
+   "giorno": "sab",
+   "titolo": "Banco del Mutuo Soccorso – Gezziamoci",
+   "comune": "Matera",
+   "luogo": "Auditorium Raffaele Gervasio, Piazza del Sedile 2",
+   "descrizione": "Lo storico gruppo del progressive rock italiano torna a Matera per il jazz festival della Basilicata, ore 21. Biglietti su TicketSms o in loco.",
+   "link": "https://iltaccodibacco.it/basilicata/eventi/331587.html",
+   "foto": "https://wsrv.nl/?url=iltaccodibacco.it/img_eventi/2026/12/331587_20260928_083351.jpg&w=900",
+   "foto_fonte": "iltaccodibacco.it",
+   "foto_link": "https://iltaccodibacco.it/basilicata/eventi/331587.html"
+  },
+  {
+   "data": "19–27 dic",
+   "giorno": "sab e dom",
    "titolo": "Presepe Vivente nei Sassi",
    "comune": "Matera",
-   "luogo": "Sasso Caveoso",
-   "descrizione": "XVI edizione, \"Vera fratellanza\", dedicata a San Francesco: 1,5 km tra grotte e vicoli con oltre 200 figuranti. Biglietti (da 12 €) su presepematera.it.",
-   "link": "https://www.materaevents.it/events/view/teatro/8718/xvi_edizione_presepe_vivente_nei_sassi_di_matera",
+   "luogo": "Sasso Caveoso, via Bruno Buozzi",
+   "descrizione": "XVI edizione \"Vera fratellanza\": 1,5 km nei Sassi con oltre 200 figuranti. Sabato 19, domenica 20, sabato 26 e domenica 27 dalle 9 alle 21 (consigliato arrivare verso le 15); biglietti su presepematera.it.",
+   "link": "https://events.materawelcome.it/events/view/teatro/8718/xvi_edizione_presepe_vivente_nei_sassi_di_matera",
    "foto": "https://wsrv.nl/?url=admin.materaevents.it/getimage/i=24128-c=40458-w=538-q=85/preview.jpg&w=900",
    "foto_fonte": "materaevents.it",
-   "foto_link": "https://www.materaevents.it/events/view/teatro/8718/xvi_edizione_presepe_vivente_nei_sassi_di_matera"
+   "foto_link": "https://events.materawelcome.it/events/view/teatro/8718/xvi_edizione_presepe_vivente_nei_sassi_di_matera"
+  },
+  {
+   "data": "20 dic",
+   "giorno": "dom",
+   "titolo": "Moto Babbi – Il Motogiro di Natale",
+   "comune": "Matera",
+   "luogo": "Piazzale Monte Grappa, Borgo La Martella",
+   "descrizione": "Carovana solidale di motociclisti vestiti da Babbo Natale: raduno 8:30, partenza 9:30, benedizione dei caschi verso le 12. Raccolta per Caritas e Pediatria dell'ospedale.",
+   "link": "https://iltaccodibacco.it/basilicata/eventi/341233.html",
+   "foto": "https://wsrv.nl/?url=iltaccodibacco.it/img_eventi/2026/12/341233_20261217_171534.jpg&w=900",
+   "foto_fonte": "iltaccodibacco.it",
+   "foto_link": "https://iltaccodibacco.it/basilicata/eventi/341233.html"
+  },
+  {
+   "data": "20 dic",
+   "giorno": "dom",
+   "titolo": "Dimartino con i Fratelli Trabace e Nuhara – Open Sound Festival",
+   "comune": "Matera",
+   "luogo": "CineTeatro Comunale \"G. Guerrieri\", Piazza Vittorio Veneto 23",
+   "descrizione": "Ultima data del tour \"L'improbabile piena dell'Oreto\"; apre il trio siciliano Nuhara. Ingresso a pagamento.",
+   "link": "https://iltaccodibacco.it/basilicata/eventi/338543.html",
+   "foto": "https://wsrv.nl/?url=iltaccodibacco.it/img_eventi/2026/12/338541_20261127_172529.jpg&w=900",
+   "foto_fonte": "iltaccodibacco.it",
+   "foto_link": "https://iltaccodibacco.it/basilicata/eventi/338543.html"
   },
   {
    "data": "20 dic",
    "giorno": "dom",
    "titolo": "Christmas Night – Orchestra Sinfonica di Matera",
    "comune": "Matera",
-   "luogo": "Auditorium Raffaele Gervasio",
-   "descrizione": "Alle 20:30 concerto natalizio con Martina Tragni, Stefano Colucci e Gaetano Tarulli, diretti da Vittorio Pasquale. Biglietti 10 € (ridotto 5 €).",
+   "luogo": "Auditorium Raffaele Gervasio, Piazza del Sedile 2",
+   "descrizione": "Concerto di Natale con Martina Tragni, Stefano Colucci e Gaetano Tarulli, diretto da Vittorio Pasquale, ore 20:30. Biglietti 10 €, ridotto 5 €.",
    "link": "https://iltaccodibacco.it/basilicata/eventi/329822.html"
   },
   {
-   "data": "20 dic",
-   "giorno": "dom",
-   "titolo": "Aspettando il Solstizio d'Inverno",
-   "comune": "Oliveto Lucano",
-   "luogo": "Petre de la Mola, Parco di Gallipoli Cognato",
-   "descrizione": "Escursione guidata di circa 10 km alla \"Stonehenge lucana\": ritrovo alle 9:30, rientro verso le 15:30. Quota 15 €, registrazione obbligatoria.",
-   "link": "https://iltaccodibacco.it/basilicata/eventi/340135.html",
-   "foto": "https://wsrv.nl/?url=iltaccodibacco.it/img_eventi/2026/12/340135_20261209_172250.jpg&w=900",
+   "data": "22–23 dic",
+   "giorno": "mar–mer",
+   "titolo": "Koinòs Festival – Ferrandina Terra di Ulivi",
+   "comune": "Ferrandina",
+   "luogo": "Centro storico",
+   "descrizione": "Convegni, masterclass su olio majatica, dolci, vino e birra, incontro con Franco Arminio (22, ore 20:30) e concerto de La Municipàl (23, ore 21:30). Ingresso libero.",
+   "link": "https://iltaccodibacco.it/basilicata/eventi/341399.html",
+   "foto": "https://wsrv.nl/?url=iltaccodibacco.it/img_eventi/2026/12/341399_20261218_210056.jpg&w=900",
    "foto_fonte": "iltaccodibacco.it",
-   "foto_link": "https://iltaccodibacco.it/basilicata/eventi/340135.html"
-  }
- ],
- "prossimi": [
+   "foto_link": "https://iltaccodibacco.it/basilicata/eventi/341399.html"
+  },
   {
    "data": "23 dic",
+   "giorno": "mer",
    "titolo": "Wanted Chorus diretti da Vincenzo Schettini",
    "comune": "Matera",
-   "luogo": "Auditorium Raffaele Gervasio",
-   "descrizione": "Alle 20:30 gospel e brani natalizi a chiusura della stagione della Camerata delle Arti.",
-   "link": "https://iltaccodibacco.it/basilicata/eventi/329853.html",
-   "foto": "https://wsrv.nl/?url=iltaccodibacco.it/img_eventi/2026/10/329848_20260911_151724.jpg&w=900",
-   "foto_fonte": "iltaccodibacco.it",
-   "foto_link": "https://iltaccodibacco.it/basilicata/eventi/329853.html"
+   "luogo": "Auditorium Raffaele Gervasio, Piazza del Sedile 2",
+   "descrizione": "Gospel, pop e atmosfere natalizie a chiusura della stagione della Camerata delle Arti, ore 20:30. Ingresso a pagamento.",
+   "link": "https://iltaccodibacco.it/basilicata/eventi/329853.html"
   },
   {
    "data": "26–27 dic",
+   "giorno": "sab–dom",
    "titolo": "Open Sound Festival a Miglionico",
    "comune": "Miglionico",
    "luogo": "Castello del Malconsiglio",
-   "descrizione": "Secondo weekend del festival: sabato Demdike Stare e Nothus, domenica Adrian Sherwood.",
+   "descrizione": "Sabato 26 Demdike Stare, Nothus e Rodja; domenica 27 Adrian Sherwood Live Dub, Atoloi e il B2B finale. Ingresso a pagamento.",
    "link": "https://iltaccodibacco.it/basilicata/eventi/338544.html",
-   "foto": "https://wsrv.nl/?url=www.sassilive.it/wp-content/uploads/open-sound.jpeg&w=900",
-   "foto_fonte": "sassilive.it",
-   "foto_link": "https://www.sassilive.it/events/8-edizione-open-sound-festival-con-yerai-cortes-faraualla-raffaele-costantino-presenta-clan-acustico-iac-centro-arti-integrate-marco-malasomma-peppe-leone/"
+   "foto": "https://wsrv.nl/?url=iltaccodibacco.it/img_eventi/2026/12/338541_20261127_172529.jpg&w=900",
+   "foto_fonte": "iltaccodibacco.it",
+   "foto_link": "https://iltaccodibacco.it/basilicata/eventi/338544.html"
   },
   {
    "data": "26–27 dic",
+   "giorno": "sab–dom",
    "titolo": "Presepe Vivente di Pisticci",
    "comune": "Pisticci",
    "luogo": "Giardino Verticale",
-   "descrizione": "8ª edizione dalle 18:30, con percorso enogastronomico di prodotti locali. Ingresso gratuito.",
+   "descrizione": "Ottava edizione: scene dall'Annunciazione alla Natività con figuranti in costume e percorso enogastronomico, dalle 18:30 alle 23. Ingresso gratuito.",
    "link": "https://iltaccodibacco.it/basilicata/eventi/338927.html",
    "foto": "https://wsrv.nl/?url=iltaccodibacco.it/img_eventi/2026/12/338927_20261201_162651.jpg&w=900",
    "foto_fonte": "iltaccodibacco.it",
    "foto_link": "https://iltaccodibacco.it/basilicata/eventi/338927.html"
+  },
+  {
+   "data": "27 dic",
+   "giorno": "dom",
+   "titolo": "I simboli del Natale tra i Sassi – visita FAI",
+   "comune": "Matera",
+   "luogo": "Casa Noha, Recinto Cavone 9",
+   "descrizione": "Passeggiata guidata tra affreschi, presepi rinascimentali e chiese rupestri, partenza alle 11:30 (anche 29, 30, 31 dicembre). 20 €, iscritti FAI 18 €, 6-18 anni 10 €.",
+   "link": "https://fondoambiente.it/eventi/i-simboli-del-natale-tra-i-sassi",
+   "foto": "https://wsrv.nl/?url=fai-platform.imgix.net/media/eventi/casa-noha-i-simboli-del-natale-tra-i-sassi_185467.jpg&w=900",
+   "foto_fonte": "fondoambiente.it",
+   "foto_link": "https://fondoambiente.it/eventi/i-simboli-del-natale-tra-i-sassi"
+  }
+ ],
+ "prossimi": [
+  {
+   "data": "29 dic",
+   "titolo": "Christian Mascetta Trio – Gezziamoci",
+   "comune": "Matera",
+   "luogo": "Casa Cava, via San Pietro Barisano 47",
+   "descrizione": "Jazz, psych-rock e improvvisazione per il concerto conclusivo della sessione invernale, ore 21.",
+   "link": "https://iltaccodibacco.it/basilicata/eventi/331588.html",
+   "foto": "https://wsrv.nl/?url=iltaccodibacco.it/img_eventi/2026/12/331588_20260928_083217.jpg&w=900",
+   "foto_fonte": "iltaccodibacco.it",
+   "foto_link": "https://iltaccodibacco.it/basilicata/eventi/331588.html"
+  },
+  {
+   "data": "30 dic",
+   "titolo": "Dramma, amore e libertà: Verdi a 125 anni dalla morte",
+   "comune": "Matera",
+   "luogo": "Auditorium Raffaele Gervasio",
+   "descrizione": "Orchestra Sinfonica di Matera con Clementina Regina e Giulio Pelligra, ore 20:30. Biglietti 10 €, ridotto 5 €.",
+   "link": "https://iltaccodibacco.it/basilicata/eventi/329823.html"
   },
   {
    "data": "31 dic",
@@ -212,6 +219,17 @@
    "foto": "https://wsrv.nl/?url=www.sassilive.it/wp-content/uploads/francesca-michielin-dj-skrezio.jpg&w=900",
    "foto_fonte": "sassilive.it",
    "foto_link": "https://www.sassilive.it/cultura-e-spettacoli/musica-cultura-e-spettacoli/francesca-michielin-live-e-dj-set-skrezio-dj-radiosa-music-a-matera-per-festeggiare-il-capodanno-2027/"
+  },
+  {
+   "data": "2–3 gen",
+   "titolo": "Presepe Vivente nei Sassi",
+   "comune": "Matera",
+   "luogo": "Sasso Caveoso",
+   "descrizione": "Ultime due giornate del presepe vivente, dalle 9 alle 21.",
+   "link": "https://events.materawelcome.it/events/view/teatro/8718/xvi_edizione_presepe_vivente_nei_sassi_di_matera",
+   "foto": "https://wsrv.nl/?url=admin.materaevents.it/getimage/i=24128-c=40458-w=538-q=85/preview.jpg&w=900",
+   "foto_fonte": "materaevents.it",
+   "foto_link": "https://events.materawelcome.it/events/view/teatro/8718/xvi_edizione_presepe_vivente_nei_sassi_di_matera"
   }
  ]
 }
